@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proverbs Website</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .add-btn {
+      background: #28a745;
+      color: white;
+    }
+
+    .edit-btn {
+      background: #ffc107;
+      color: black;
+    }
+
+    .delete-btn {
+      background: #dc3545;
+      color: white;
+    }
+
+    .show-btn {
+      background: #007bff;
+      color: white;
+      display: block;
+      margin: 20px auto;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #f9f9f9;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .proverb-text {
+      max-width: 70%;
+    }
+
+    .author {
+      color: #666;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    #randomProverb {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 22px;
+      color: #444;
+      padding: 20px;
+      border: 2px dashed #007bff;
+      border-radius: 10px;
+      background: #eef6ff;
+    }
+
+    #randomAuthor {
+      margin-top: 10px;
+      font-size: 18px;
+      color: #777;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Wise Proverbs</h1>
+
+    <input type="text" id="proverbInput" placeholder="Enter a proverb">
+    <button class="add-btn" onclick="addOrUpdateProverb()">Add</button>
+
+    <ul id="proverbList"></ul>
+
+    <button class="show-btn" onclick="showRandomProverb()">
+      Show Random Proverb
+    </button>
+
+    <div id="randomProverb">
+      Click the button to display a proverb
+    </div>
+
+    <div id="randomAuthor">
+      — Unknown
+    </div>
+  </div>
+
+  <script>
+    let proverbs = [
+      {
+        text: "Actions speak louder than words.",
+        author: "Unknown"
+      },
+      {
+        text: "Practice makes perfect.",
+        author: "Unknown"
+      },
+      {
+        text: "Honesty is the best policy.",
+        author: "Unknown"
+      },
+      {
+        text: "A journey of a thousand miles begins with a single step.",
+        author: "Unknown"
+      },
+      {
+        text: "Better late than never.",
+        author: "Unknown"
+      },
+      {
+        text: "Every cloud has a silver lining.",
+        author: "Unknown"
+      },
+      {
+        text: "Where there is a will, there is a way.",
+        author: "Unknown"
+      }
+    ];
+
+    let editIndex = -1;
+
+    function renderProverbs() {
+      const list = document.getElementById("proverbList");
+      list.innerHTML = "";
+
+      proverbs.forEach((proverb, index) => {
+        list.innerHTML += `
+          <li>
+            <div class="proverb-text">
+              <strong>${proverb.text}</strong>
+              <div class="author">— ${proverb.author}</div>
+            </div>
+
+            <div>
+              <button class="edit-btn" onclick="editProverb(${index})">
+                Edit
+              </button>
+
+              <button class="delete-btn" onclick="deleteProverb(${index})">
+                Delete
+              </button>
+            </div>
+          </li>
+        `;
+      });
+    }
+
+    function addOrUpdateProverb() {
+      const input = document.getElementById("proverbInput");
+      const text = input.value.trim();
+
+      if (text === "") {
+        alert("Please enter a proverb");
+        return;
+      }
+
+      const newProverb = {
+        text: text,
+        author: "Unknown"
+      };
+
+      if (editIndex === -1) {
+        proverbs.push(newProverb);
+      } else {
+        proverbs[editIndex] = newProverb;
+        editIndex = -1;
+      }
+
+      input.value = "";
+      renderProverbs();
+    }
+
+    function editProverb(index) {
+      document.getElementById("proverbInput").value =
+        proverbs[index].text;
+
+      editIndex = index;
+    }
+
+    function deleteProverb(index) {
+      proverbs.splice(index, 1);
+      renderProverbs();
+    }
+
+    function showRandomProverb() {
+      if (proverbs.length === 0) {
+        document.getElementById("randomProverb").innerText =
+          "No proverbs available.";
+
+        document.getElementById("randomAuthor").innerText = "";
+        return;
+      }
+
+      const randomIndex =
+        Math.floor(Math.random() * proverbs.length);
+
+      document.getElementById("randomProverb").innerText =
+        proverbs[randomIndex].text;
+
+      document.getElementById("randomAuthor").innerText =
+        "— " + proverbs[randomIndex].author;
+    }
+
+    renderProverbs();
+  </script>
+
+</body>
+</html>
